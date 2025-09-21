@@ -1,0 +1,120 @@
+﻿@model IEnumerable<AppWeb_MyS_Grupo5.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<!-- Contenedor principal -->
+<div class="container py-5" style="background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%); min-height: 100vh;">
+
+    <!-- Título y acción -->
+    <div class="d-flex justify-content-between align-items-center mb-4 animate__animated animate__fadeInDown">
+        <h2 class="fw-bold text-primary">Listado de Clientes</h2>
+        <a asp-action="Create" class="btn btn-primary shadow-sm">Nuevo Registro</a>
+    </div>
+
+    <!-- Alertas animadas -->
+    @if (TempData["Exito"] != null)
+    {
+        <div class="alert alert-success d-flex align-items-center animate__animated animate__fadeIn" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["Exito"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger d-flex align-items-center animate__animated animate__fadeIn" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["Error"]
+        </div>
+    }
+
+    <!-- Filtro -->
+    <form method="get" class="row g-3 mb-4 animate__animated animate__fadeIn">
+        <div class="col-md-3">
+            <label class="form-label fw-semibold">País:</label>
+            <select name="pais" class="form-select" asp-items="@ViewBag.paises">
+                <option value="">Todos</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-outline-primary w-100 shadow-sm">Consultar</button>
+        </div>
+    </form>
+
+    <!-- Tabla de clientes con hover animado -->
+    <div class="table-responsive animate__animated animate__fadeInUp">
+        <table class="table table-striped table-hover align-middle shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.IdCliente)</th>
+                    <th>@Html.DisplayNameFor(model => model.NombreCliente)</th>
+                    <th>@Html.DisplayNameFor(model => model.NombrePais)</th>
+                    <th>@Html.DisplayNameFor(model => model.Contacto)</th>
+                    <th>@Html.DisplayNameFor(model => model.Telefono)</th>
+                    <th>@Html.DisplayNameFor(model => model.Correo)</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="align-middle table-row-hover">
+                        <td>@item.IdCliente</td>
+                        <td>@item.NombreCliente</td>
+                        <td>@item.NombrePais</td>
+                        <td>@item.Contacto</td>
+                        <td>@item.Telefono</td>
+                        <td>@item.Correo</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.IdCliente" class="btn btn-sm btn-outline-primary me-1">Editar</a>
+                            <a asp-action="Details" asp-route-id="@item.IdCliente" class="btn btn-sm btn-outline-success me-1">Detalles</a>
+                            <a asp-action="Delete" asp-route-id="@item.IdCliente" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Paginación -->
+    @if (ViewBag.totalPaginas > 1)
+    {
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                @for (int x = 1; x <= ViewBag.totalPaginas; x++)
+                {
+                    <li class="page-item @(x == ViewBag.paginaActual ? "active" : "")">
+                        <a class="page-link" asp-action="Index"
+                           asp-route-page="@x"
+                           asp-route-numreg="@ViewBag.numreg"
+                           asp-route-pais="@ViewBag.paisSeleccionado">@x</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<style>
+    /* Hover animado en filas de la tabla */
+    .table-row-hover:hover {
+        background-color: rgba(13, 110, 253, 0.1);
+        transform: translateY(-2px);
+        transition: all 0.2s ease;
+    }
+
+    /* Botones hover */
+    .btn-outline-primary:hover,
+    .btn-outline-success:hover,
+    .btn-outline-danger:hover {
+        box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.15);
+        transform: translateY(-2px);
+    }
+</style>

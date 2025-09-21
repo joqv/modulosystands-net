@@ -1,0 +1,23 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace WebAPI_MyS_Grupo5.DTOs.Evento
+{
+    public class EventoRequest
+    {
+       
+
+        [Display(Name = "Nombre del Evento")]
+        public string NombreEvento { get; set; }
+
+        [Display(Name = "Fecha de Inicio")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
+        public DateTime FechaInicio { get; set; }
+
+        [Display(Name = "Fecha de Fin")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
+        public DateTime FechaFin { get; set; }
+
+        [Display(Name = "Lugar")]
+        public string Lugar { get; set; }
+    }
+}

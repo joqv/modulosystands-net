@@ -1,0 +1,71 @@
+﻿@model AppWeb_MyS_Grupo5.Models.Cliente
+
+@{
+    ViewData["Title"] = "Eliminar Cliente";
+}
+
+<!-- Mensajes de éxito y error -->
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show animate__animated animate__fadeInDown" role="alert">
+        <i class="bi bi-check-circle-fill"></i> @TempData["Exito"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show animate__animated animate__fadeInDown" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4 animate__animated animate__zoomIn" style="backdrop-filter: blur(10px); background: rgba(255,255,255,0.9);">
+        <div class="card-header bg-danger text-white text-center rounded-top-4">
+            <h3 class="mb-0"><i class="bi bi-person-x-fill"></i> Eliminar Cliente</h3>
+        </div>
+
+        <div class="card-body">
+            <h5 class="text-center text-muted mb-4">¿Está seguro que desea eliminar este registro?</h5>
+
+            <dl class="row">
+                <dt class="col-sm-3 fw-bold">ID Cliente</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.IdCliente)</dd>
+
+                <dt class="col-sm-3 fw-bold">Nombre</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.NombreCliente)</dd>
+
+                <dt class="col-sm-3 fw-bold">País</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.NombrePais)</dd>
+
+                <dt class="col-sm-3 fw-bold">Código País</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.IdPais)</dd>
+
+                <dt class="col-sm-3 fw-bold">Contacto</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Contacto)</dd>
+
+                <dt class="col-sm-3 fw-bold">Teléfono</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Telefono)</dd>
+
+                <dt class="col-sm-3 fw-bold">Correo</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Correo)</dd>
+            </dl>
+
+            <form asp-action="ConfirmacionEliminar" method="post" class="text-center mt-4">
+                <input type="hidden" asp-for="IdCliente" />
+                <button type="submit" class="btn btn-danger btn-lg px-4 me-3 animate__animated animate__pulse animate__infinite">
+                    <i class="bi bi-trash-fill"></i> Eliminar
+                </button>
+                <a asp-action="Index" class="btn btn-secondary btn-lg px-4">
+                    <i class="bi bi-arrow-left-circle"></i> Volver a la lista
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap Icons y Animate.css CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet" />

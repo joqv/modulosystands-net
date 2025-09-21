@@ -1,0 +1,6 @@
+@WebAPI_MyS_Grupo5_HostAddress = http://localhost:5029
+
+GET {{WebAPI_MyS_Grupo5_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

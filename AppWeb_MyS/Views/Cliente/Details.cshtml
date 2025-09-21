@@ -1,0 +1,87 @@
+﻿@model AppWeb_MyS_Grupo5.Models.Cliente
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="container mt-5">
+    @if (TempData["Exito"] != null)
+    {
+        <div class="alert alert-success animate__animated animate__fadeInDown">
+            @TempData["Exito"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger animate__animated animate__fadeInDown">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="card shadow-lg border-0 animate__animated animate__fadeInUp">
+        <div class="card-header bg-primary text-white text-center">
+            <h2 class="mb-0"><i class="bi bi-person-badge"></i> Cliente - Detalles</h2>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3 fw-bold">
+                    @Html.DisplayNameFor(model => model.IdCliente)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.IdCliente)
+                </dd>
+
+                <dt class="col-sm-3 fw-bold">
+                    @Html.DisplayNameFor(model => model.NombreCliente)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.NombreCliente)
+                </dd>
+
+                <dt class="col-sm-3 fw-bold">
+                    @Html.DisplayNameFor(model => model.NombrePais)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.NombrePais)
+                </dd>
+
+                <dt class="col-sm-3 fw-bold">
+                    @Html.DisplayNameFor(model => model.IdPais)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.IdPais)
+                </dd>
+
+                <dt class="col-sm-3 fw-bold">
+                    @Html.DisplayNameFor(model => model.Contacto)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Contacto)
+                </dd>
+
+                <dt class="col-sm-3 fw-bold">
+                    @Html.DisplayNameFor(model => model.Telefono)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Telefono)
+                </dd>
+
+                <dt class="col-sm-3 fw-bold">
+                    @Html.DisplayNameFor(model => model.Correo)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Correo)
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer text-center">
+            <a asp-action="Edit" asp-route-id="@Model.IdCliente" class="btn btn-warning me-2 animate__animated animate__pulse animate__infinite">
+                <i class="bi bi-pencil-square"></i> Editar
+            </a>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left-circle"></i> Volver a la Lista
+            </a>
+        </div>
+    </div>
+</div>

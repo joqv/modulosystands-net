@@ -1,0 +1,109 @@
+﻿@model AppWeb_MyS_Grupo5.Models.Mobiliario
+
+@{
+    ViewData["Title"] = "Editar Mobiliario";
+}
+
+<!-- Mensajes de éxito y error -->
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show animate__animated animate__fadeInDown" role="alert">
+        <i class="bi bi-check-circle-fill"></i> @TempData["Exito"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show animate__animated animate__fadeInDown" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4 animate__animated animate__zoomIn" style="backdrop-filter: blur(10px); background: rgba(255,255,255,0.9);">
+        <div class="card-header bg-warning text-white text-center rounded-top-4">
+            <h3 class="mb-0"><i class="bi bi-pencil-fill"></i> Editar Mobiliario</h3>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="IdMobiliario" class="form-label"></label>
+                    <input asp-for="IdMobiliario" class="form-control" readonly />
+                    <span asp-validation-for="IdMobiliario" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label"></label>
+                    <input asp-for="Nombre" class="form-control" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CategoriaId" class="form-label"></label>
+                    <select asp-for="CategoriaId" class="form-select" asp-items="@ViewBag.categorias"></select>
+                    <span asp-validation-for="CategoriaId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="EstadoMobiliario" class="form-label"></label>
+                    <select asp-for="EstadoMobiliario" class="form-select" asp-items="@ViewBag.Estados"></select>
+                    <span asp-validation-for="EstadoMobiliario" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Material" class="form-label"></label>
+                    <input asp-for="Material" class="form-control" />
+                    <span asp-validation-for="Material" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="VidaUtil" class="form-label"></label>
+                    <input asp-for="VidaUtil" class="form-control" />
+                    <span asp-validation-for="VidaUtil" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FechaAdquisicion" class="form-label"></label>
+                    <input asp-for="FechaAdquisicion" class="form-control" type="date" value="@Model.FechaAdquisicion.ToString("yyyy-MM-dd")" />
+                    <span asp-validation-for="FechaAdquisicion" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PrecioUnitario" class="form-label"></label>
+                    <input asp-for="PrecioUnitario" class="form-control" />
+                    <span asp-validation-for="PrecioUnitario" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Stock" class="form-label"></label>
+                    <input asp-for="Stock" class="form-control" />
+                    <span asp-validation-for="Stock" class="text-danger"></span>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-warning btn-lg px-4 animate__animated animate__pulse animate__infinite">
+                        <i class="bi bi-save-fill"></i> Guardar
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary btn-lg px-4">
+                        <i class="bi bi-arrow-left-circle"></i> Volver a la lista
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap Icons y Animate.css CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet" />
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,25 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace AppWeb_MyS_Grupo5.Models
+{
+    public class Evento
+    {
+        [Display(Name = "ID del Evento")]
+        public int IdEvento { get; set; }
+
+        [Display(Name = "Nombre del Evento")]
+        public string NombreEvento { get; set; }
+
+        [Display(Name = "Fecha de Inicio")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
+        public DateTime FechaInicio { get; set; }
+
+        [Display(Name = "Fecha de Fin")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
+        public DateTime FechaFin { get; set; }
+
+        [Display(Name = "Lugar")]
+        public string Lugar { get; set; }
+
+    }
+}

@@ -1,0 +1,43 @@
+
+Para poder ejecutar el Proyecto correctamente de manera local siga los sgtes. pasos:
+
+1. Ejecutar todo el Script de la Base de Datos en SQL Server.
+2. Descargar la solución y abrirla en Visual Studio. Se encuentra en la carpeta "AppWeb-WebAPI_MyS_Grupo5/WebAPI_MyS_Grupo5"
+3. Verificar el archivo appsettings.json en el proyecto WEB_API
+
+<{
+    "Logging": {
+        "LogLevel": {
+            "Default": "Information",
+            "Microsoft.AspNetCore": "Warning"
+        }
+    },
+    "AllowedHosts": "*",
+    "ConnectionStrings": {
+        "DB": "server=localhost;database=BD_MODULOSYSTANDS;Integrated Security=true;TrustServerCertificate=true"
+    }
+}
+
+4.Ejecutar la Web Api y obtener la url 
+Ejemplo:
+{
+    "Logging": {
+        "LogLevel": {
+            "Default": "Information",
+            "Microsoft.AspNetCore": "Warning"
+        }
+    },
+    "AllowedHosts": "*",
+    "Services": {
+        "URL": "https://localhost:7087/api/"
+    }
+}
+5. Modificar la Url de acuerdo a lo que se ejecute en tu pc.
+
+6. Usar Usuario en login
+   'admin@modulosystands.com',
+    '1234'
+
+7. Eso es todo por ahora, puede hacer uso de la aplicación.
+
+

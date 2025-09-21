@@ -1,0 +1,85 @@
+﻿@model AppWeb_MyS_Grupo5.Models.Cliente
+
+@{
+    ViewData["Title"] = "Editar Cliente";
+}
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success text-center animate__animated animate__fadeInDown">
+        <i class="fas fa-check-circle"></i> @TempData["Exito"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger text-center animate__animated animate__fadeInDown">
+        <i class="fas fa-exclamation-triangle"></i> @TempData["Error"]
+    </div>
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4 animate__animated animate__fadeInUp">
+        <div class="card-header bg-warning text-dark text-center rounded-top-4">
+            <h3><i class="fas fa-user-edit"></i> Editar Cliente</h3>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Edit" class="animate__animated animate__fadeIn">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="IdCliente" class="form-label fw-bold"></label>
+                    <input asp-for="IdCliente" class="form-control" readonly />
+                    <span asp-validation-for="IdCliente" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NombreCliente" class="form-label fw-bold"></label>
+                    <input asp-for="NombreCliente" class="form-control" />
+                    <span asp-validation-for="NombreCliente" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="IdPais" class="form-label fw-bold"></label>
+                    <select asp-for="IdPais" class="form-select" asp-items="@ViewBag.paises"></select>
+                    <span asp-validation-for="IdPais" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Contacto" class="form-label fw-bold"></label>
+                    <input asp-for="Contacto" class="form-control" />
+                    <span asp-validation-for="Contacto" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Telefono" class="form-label fw-bold"></label>
+                    <input asp-for="Telefono" class="form-control" />
+                    <span asp-validation-for="Telefono" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Correo" class="form-label fw-bold"></label>
+                    <input asp-for="Correo" class="form-control" />
+                    <span asp-validation-for="Correo" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-secondary rounded-3 shadow-sm">
+                        <i class="fas fa-arrow-left"></i> Volver a la lista
+                    </a>
+                    <button type="submit" class="btn btn-success rounded-3 shadow-sm">
+                        <i class="fas fa-save"></i> Guardar cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"></script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
