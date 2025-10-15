@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MyS.BusinessLogic.Logic;
 using MyS.Models;
-
+using QuestPDF.Fluent;
+using WebAPI_MyS.Controllers;
 using WebAPI_MyS_Grupo5.DTOs.Cliente;
 
 namespace WebAPI_MyS_Grupo5.Controllers
@@ -11,10 +12,12 @@ namespace WebAPI_MyS_Grupo5.Controllers
     public class ClienteController : ControllerBase
     {
         private readonly ClienteLogic clienteBL;
+        private readonly IGeneradorPDF generadorPDF;
 
-        public ClienteController(ClienteLogic clienteLogic)
+        public ClienteController(ClienteLogic clienteLogic, IGeneradorPDF generadorPDF)
         {
             clienteBL = clienteLogic;
+            this.generadorPDF = generadorPDF;
         }
 
         // GET: api/cliente
@@ -31,6 +34,16 @@ namespace WebAPI_MyS_Grupo5.Controllers
                 Correo = c.Correo,
                 NombrePais = c.NombrePais,
             })));
+        }
+
+
+        [HttpGet("reporte")]
+        public IActionResult GenerarReporteListaClientes()
+        {
+            var report = generadorPDF.GeneratePdfQuest();
+            byte[] pdfBytes = report.GeneratePdf();
+            HttpContext.Response.Headers.ContentDisposition = $"inline; filename=\"ReporteClientes_{DateTime.Now:yyyyMMddHHmmss}.pdf\"";
+            return File(pdfBytes, "application/pdf");
         }
 
         [HttpGet("{id}")]

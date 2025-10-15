@@ -32,6 +32,28 @@ namespace AppWeb_MyS_Grupo5.Controllers
         }
 
 
+        private byte[] obtenerReportePDF()
+        {
+            byte[] pdfBytes;
+            using (var clienteHTTP = new HttpClient())
+            {
+                clienteHTTP.BaseAddress = new Uri(configuracion["Services:URL"]);
+                var mensaje = clienteHTTP.GetAsync("Cliente/reporte").Result;
+                if (mensaje.IsSuccessStatusCode)
+                {
+                    pdfBytes = mensaje.Content.ReadAsByteArrayAsync().Result;
+                }
+                else
+                {
+                    string detalle = mensaje.Content.ReadAsStringAsync().Result;
+                    string mensajeLimpio = detalle.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)[0];
+                    throw new Exception("API: " + mensajeLimpio);
+                }
+            }
+            return pdfBytes;
+        }
+
+
         private List<Pais> obtenerPaises()
         {
             var listado = new List<Pais>();
@@ -207,6 +229,31 @@ namespace AppWeb_MyS_Grupo5.Controllers
             var resultadoPaginado = clientes.Skip(omitir).Take(numreg).ToList();
 
             return View(resultadoPaginado);
+        }
+
+
+        public IActionResult ReportePDF()
+        {
+            try
+            {
+                var pdfBytes = obtenerReportePDF();
+
+                if (pdfBytes == null || pdfBytes.Length == 0)
+                {
+                    TempData["Error"] = "No se pudo generar el reporte: el API no devolvió datos.";
+                    return RedirectToAction("Index");
+                }
+
+                return File(
+                    fileContents: pdfBytes,
+                    contentType: "application/pdf"
+                );
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Error al generar el reporte: " + ex.Message;
+                return RedirectToAction("Index");
+            }
         }
 
 
