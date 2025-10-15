@@ -1,5 +1,6 @@
 
 using MyS.BusinessLogic;
+using WebAPI_MyS.Controllers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,9 @@ builder.Services.AddSwaggerGen();
 
 // ASEGURA QUE SE HA INSTALADO EL PAQUETE Microsoft.Extensions.DependencyInjection
 builder.Services.AgregarDependencia();
+
+QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+builder.Services.AddTransient<IGeneradorPDF, GeneratePdfService>();
 
 
 var app = builder.Build();
